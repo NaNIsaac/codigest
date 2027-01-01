@@ -29,11 +29,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0  # "last updated" comes from git history
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: uv python install 3.15
       - name: Check the command reference against the CLI
         run: uv run python site/scripts/check_reference.py
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -46,7 +46,7 @@ jobs:
         working-directory: site
       - name: Check links and anchors in the built site
         run: uv run python site/scripts/check_links.py
-      - uses: actions/upload-pages-artifact@v5.0.0
+      - uses: actions/upload-pages-artifact@v5.0.1
         if: github.event_name != 'pull_request'
         with:
           path: site/.vitepress/dist
